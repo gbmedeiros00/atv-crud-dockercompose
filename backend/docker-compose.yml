@@ -1,0 +1,28 @@
+services:
+  mongodb:
+    image: mongodb/mongodb-community-server:latest
+    container_name: mongodb-tarefas
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: minhasenha
+    volumes:
+      - mongo_data:/data/db
+
+  app:
+    build: .
+    container_name: node-tarefas
+    ports:
+      - "3333:3333"
+    depends_on:
+      - mongodb
+    environment:
+      DATABASE_URL: mongodb://root:minhasenha@mongodb:27017/teste?authSource=admin
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+volumes:
+  mongo_data:
